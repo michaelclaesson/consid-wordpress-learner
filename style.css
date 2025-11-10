@@ -1,0 +1,168 @@
+/*
+ Theme Name:   Consid Books
+ Description:  A simple WordPress theme for displaying books.
+ Author:       Consid Borås AB
+ Version:      1.0.0
+*/
+
+@import url('./normalize.css');
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+html:has(body.admin-bar) {
+    margin-top: 0 !important;
+}
+
+:root {
+    --primary-background: #ddd;
+    --link-color: #333;
+}
+
+header.main {
+    background-color: var(--primary-background);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+
+    ul {
+        display: flex;
+        font-size: 1.25rem;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            text-decoration: none;
+            color: var(--link-color);
+        }
+
+        li.current-menu-item {
+            font-weight: bold;
+        }
+    }
+}
+
+#site {
+    display: flex;
+    flex-flow: column;
+    min-height: 100vh;
+}
+
+section.main {
+    max-width: 1024px;
+    margin: 40px auto;
+    padding: 20px;
+    width: 100%;
+}
+
+footer {
+    background-color: var(--primary-background);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+section.page {
+    background: var(--primary-background);
+    border-radius: 5px;
+    padding: 20px;
+    width: 100%;
+
+    h1 {
+        margin: 0 0 1rem 0;
+    }
+}
+
+section.books {
+    display: flex;
+    flex-flow: column;
+    gap: 2rem;
+
+    aside,
+    div.book-list,
+    article.book {
+        background: var(--primary-background);
+        border-radius: 5px;
+        padding: 20px;
+        width: 100%;
+    }
+
+    aside {
+        h2 {
+            margin-top: 0;
+        }
+
+        ul {
+            display: flex;
+            flex-flow: column;
+            gap: .5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            a {
+                color: var(--link-color);
+                text-decoration: none;
+            }
+
+            a.current-genre {
+                font-weight: bold;
+            }
+        }
+    }
+
+    div.book-list,
+    article.book {
+        h1 {
+            margin: 0 0 1rem 0;
+        }
+
+        a {
+            color: black;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+
+            li {
+                margin-bottom: .5rem;
+            }
+        }
+    }
+
+    .pagination {
+        margin-top: 2rem;
+
+        .prev,
+        .next {
+            display: none;
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    section.books {
+        flex-flow: row;
+
+        aside {
+            width: 25%;
+        }
+
+        div.book-list,
+        article.book {
+            width: 75%;
+        }
+    }
+}
